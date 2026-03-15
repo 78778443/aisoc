@@ -1,0 +1,73 @@
+{extend name="layout" /}
+
+{block name="content"}
+<!-- 统计卡片 -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+    <div class="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
+        <div class="text-3xl font-bold text-blue-600">{$stats.total_events}</div>
+        <div class="text-gray-500 mt-1">总事件数</div>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
+        <div class="text-3xl font-bold text-red-600">{$stats.critical_events}</div>
+        <div class="text-gray-500 mt-1">严重事件</div>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
+        <div class="text-3xl font-bold text-orange-600">{$stats.high_events}</div>
+        <div class="text-gray-500 mt-1">高危事件</div>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
+        <div class="text-3xl font-bold text-green-600">{$stats.success_events}</div>
+        <div class="text-gray-500 mt-1">已处理</div>
+    </div>
+</div>
+
+<!-- 智能查询 -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h2 class="text-lg font-semibold text-gray-800 mb-4">智能安全分析</h2>
+    <form action="/analyze" method="post">
+        <div class="flex gap-4">
+            <input
+                type="text"
+                name="query"
+                value="{$Request.get.q|default=''}"
+                placeholder="输入自然语言查询，如：查询最近被暴力破解的服务器"
+                class="flex-1 border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                required
+            />
+            <button
+                type="submit"
+                class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors whitespace-nowrap"
+            >
+                分析
+            </button>
+        </div>
+    </form>
+
+    <!-- 快捷查询 -->
+    <div class="mt-4 flex flex-wrap gap-2">
+        <span class="text-gray-500 text-sm">快捷查询：</span>
+        <a href="/?q=查询最近被暴力破解的服务器" class="text-sm px-3 py-1 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">查询暴力破解</a>
+        <a href="/?q=查看高危漏洞列表" class="text-sm px-3 py-1 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">查看高危漏洞</a>
+        <a href="/?q=分析异常外联IP" class="text-sm px-3 py-1 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">分析异常外联</a>
+        <a href="/?q=检查基线合规情况" class="text-sm px-3 py-1 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">检查基线合规</a>
+    </div>
+</div>
+
+<!-- 趋势图表 -->
+<div class="bg-white p-6 rounded-lg shadow">
+    <h2 class="text-lg font-semibold text-gray-800 mb-4">近7天事件趋势</h2>
+    <div class="h-48 flex items-end justify-between gap-2">
+        {foreach $trend as $date => $count}
+        <div class="flex-1 flex flex-col items-center">
+            <div
+                class="w-full bg-blue-500 rounded-t transition-all hover:bg-blue-600"
+                style="height: {$count > 0 ? max($count / max($trend) * 150, 20) : 20}px"
+            >
+                <div class="text-center text-xs text-white mt-1">{$count}</div>
+            </div>
+            <div class="text-xs text-gray-500 mt-2">{$date|substr=5,5}</div>
+        </div>
+        {/foreach}
+    </div>
+</div>
+{/block}

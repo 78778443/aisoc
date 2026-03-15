@@ -1,0 +1,98 @@
+{block name="content"}
+<!-- 返回按钮 -->
+<a href="/events" class="inline-flex items-center text-blue-600 hover:underline mb-4">
+    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+    返回列表
+</a>
+
+<!-- 事件基本信息 -->
+<div class="bg-white rounded-lg shadow mb-6">
+    <div class="p-6 border-b flex justify-between items-start">
+        <div>
+            <h1 class="text-xl font-bold text-gray-800">{$event.event_title}</h1>
+            <p class="text-gray-500 mt-2">{$event.user_query}</p>
+        </div>
+        {switch $event.event_level}
+        {case critical}<span class="px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800">严重</span>{/case}
+        {case high}<span class="px-3 py-1 rounded-full text-sm font-medium bg-orange-100 text-orange-800">高危</span>{/case}
+        {case medium}<span class="px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">中危</span>{/case}
+        {case low}<span class="px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">低危</span>{/case}
+        {/switch}
+    </div>
+    <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div>
+            <span class="text-gray-500">状态：</span>
+            {switch $event.status}
+            {case success}<span class="text-green-600">完成</span>{/case}
+            {case processing}<span class="text-yellow-600">处理中</span>{/case}
+            {case failed}<span class="text-red-600">失败</span>{/case}
+            {default /}<span class="text-gray-600">{$event.status}</span>
+            {/switch}
+        </div>
+        <div>
+            <span class="text-gray-500">创建时间：</span>
+            <span>{$event.created_at}</span>
+        </div>
+        <div>
+            <span class="text-gray-500">更新时间：</span>
+            <span>{$event.updated_at}</span>
+        </div>
+    </div>
+</div>
+
+<!-- 分析结果 -->
+{if $event.analysis_result}
+<div class="bg-white rounded-lg shadow mb-6 p-6">
+    <h2 class="text-lg font-semibold text-gray-800 mb-4">分析结果</h2>
+    <div class="text-gray-700 whitespace-pre-wrap leading-relaxed">{$event.analysis_result|raw}</div>
+</div>
+{/if}
+
+<!-- 处置建议 -->
+{if $event.suggestion}
+<div class="bg-white rounded-lg shadow mb-6 p-6">
+    <h2 class="text-lg font-semibold text-gray-800 mb-4">处置建议</h2>
+    <div class="text-gray-700 whitespace-pre-wrap leading-relaxed">{$event.suggestion|raw}</div>
+</div>
+{/if}
+
+<!-- 处理节点日志 -->
+{if count($event.node_logs) > 0}
+<div class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-lg font-semibold text-gray-800 mb-4">处理追溯链</h2>
+    <div class="space-y-4">
+        {foreach $event.node_logs as $log}
+        <div class="border-l-4 pl-4 py-2 {$log.status == 'success' ? 'border-green-500' : 'border-red-500'}">
+            <div class="flex justify-between items-center">
+                <span class="font-medium text-gray-800">
+                    {switch $log.node_type}
+                    {case intent_recognition}意图识别{/case}
+                    {case data_fetch}数据获取{/case}
+                    {case data_aggregate}数据聚合{/case}
+                    {case llm_analysis}LLM分析{/case}
+                    {default /}{$log.node_type}
+                    {/switch}
+                </span>
+                <span class="text-sm text-gray-500">{$log.elapsed_ms}ms</span>
+            </div>
+            <details class="mt-2">
+                <summary class="text-sm text-blue-600 cursor-pointer hover:underline">查看详情</summary>
+                <div class="mt-2 space-y-2">
+                    <div>
+                        <div class="text-xs text-gray-500 mb-1">输入数据：</div>
+                        <pre class="json-block text-xs">{$log.input_data|raw}</pre>
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-500 mb-1">输出数据：</div>
+                        <pre class="json-block text-xs">{$log.output_data|raw}</pre>
+                    </div>
+                </div>
+            </details>
+        </div>
+        {/foreach}
+    </div>
+</div>
+{/if}
+{/block}

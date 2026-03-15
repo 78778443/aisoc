@@ -1,18 +1,135 @@
 <?php
-
 namespace app\controller;
 
 use app\BaseController;
+use app\service\AisocAnalysisService;
+use app\model\OperationEvent;
+use think\Request;
+use think\facade\View;
 
 class Index extends BaseController
 {
-    public function index()
+    /**
+     * 首页
+     */
+    public function index(Request $request)
     {
-        return '<style>*{ padding: 0; margin: 0; }</style><iframe src="https://www.thinkphp.cn/welcome?version=' . \think\facade\App::version() . '" width="100%" height="100%" frameborder="0" scrolling="auto"></iframe>';
+        // 统计数据
+        $totalEvents = OperationEvent::count();
+        $successEvents = OperationEvent::where('status', 'success')->count();
+        $criticalEvents = OperationEvent::where('event_level', 'critical')->count();
+        $highEvents = OperationEvent::where('event_level', 'high')->count();
+
+        // 最近7天趋势
+        $trend = [];
+        for ($i = 6; $i >= 0; $i--) {
+            $date = date('Y-m-d', strtotime("-{$i} day"));
+            $count = OperationEvent::whereDay('created_at', $date)->count();
+            $trend[$date] = $count;
+        }
+
+        View::assign('stats', [
+            'total_events' => $totalEvents,
+            'success_events' => $successEvents,
+            'critical_events' => $criticalEvents,
+            'high_events' => $highEvents,
+        ]);
+        View::assign('trend', $trend);
+
+        // 设置布局
+        View::layout('layout');
+        return View::fetch('index/index');
     }
 
-    public function hello($name = 'ThinkPHP8')
+    /**
+     * 提交分析
+     */
+    public function analyze(Request $request, AisocAnalysisService $service)
     {
-        return 'hello,' . $name;
+        $query = $request->post('query', '', 'trim');
+
+        if (empty($query)) {
+            return redirect('/')->with('error', '查询内容不能为空');
+        }
+
+        try {
+            $event = $service->analyze($query);
+            return redirect('/event/' . $event->id);
+        } catch (\Exception $e) {
+            return redirect('/')->with('error', '分析失败：' . $e->getMessage());
+        }
+    }
+
+    /**
+     * 事件列表
+     */
+    public function events(Request $request)
+    {
+        $page = $request->get('page', 1);
+        $level = $request->get('level', '');
+
+        $query = OperationEvent::order('created_at', 'desc');
+
+        if ($level) {
+            $query->where('event_level', $level);
+        }
+
+        $list = $query->paginate([
+            'page' => $page,
+            'list_rows' => 20
+        ]);
+
+        View::assign('list', $list);
+        View::assign('level', $level);
+
+        View::layout('layout');
+        return View::fetch('index/events');
+    }
+
+    /**
+     * 事件详情
+     */
+    public function detail(int $id)
+    {
+        $event = OperationEvent::with('nodeLogs')->find($id);
+
+        if (!$event) {
+            return redirect('/events')->with('error', '事件不存在');
+        }
+
+        // 格式化JSON数据
+        $nodeLogs = [];
+        foreach ($event->node_logs as $log) {
+            $inputData = $log->input_data;
+            $outputData = $log->output_data;
+
+            if (is_string($inputData)) {
+                $inputData = json_encode(json_decode($inputData, true), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+            } else {
+                $inputData = json_encode($inputData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+            }
+            if (is_string($outputData)) {
+                $outputData = json_encode(json_decode($outputData, true), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+            } else {
+                $outputData = json_encode($outputData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+            }
+
+            $nodeLogs[] = [
+                'id' => $log->id,
+                'node_type' => $log->node_type,
+                'input_data' => $inputData,
+                'output_data' => $outputData,
+                'elapsed_ms' => $log->elapsed_ms,
+                'status' => $log->status,
+            ];
+        }
+
+        $eventData = $event->toArray();
+        $eventData['node_logs'] = $nodeLogs;
+
+        View::assign('event', $eventData);
+
+        View::layout('layout');
+        return View::fetch('index/detail');
     }
 }

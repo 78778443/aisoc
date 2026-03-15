@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{block name="title"}AISOC 智能安全运营中心{/block}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .json-block {
+            background: #f5f7fa;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            overflow-x: auto;
+            font-family: Monaco, Menlo, monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- 导航栏 -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/" class="text-xl font-bold hover:text-blue-200 transition-colors">
+                AISOC 智能安全运营中心
+            </a>
+            <div class="space-x-6">
+                <a href="/" class="hover:text-blue-200 transition-colors">首页</a>
+                <a href="/events" class="hover:text-blue-200 transition-colors">事件列表</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 消息提示 -->
+    {if session('error')}
+    <div class="max-w-7xl mx-auto px-4 mt-4">
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+            {session('error')}
+        </div>
+    </div>
+    {/if}
+
+    {if session('success')}
+    <div class="max-w-7xl mx-auto px-4 mt-4">
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+            {session('success')}
+        </div>
+    </div>
+    {/if}
+
+    <!-- 主内容区 -->
+    <main class="max-w-7xl mx-auto px-4 py-6">
+        {__CONTENT__}
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="text-center text-gray-500 py-4 text-sm mt-8">
+        AISOC 智能安全运营中心 © 2026
+    </footer>
+</body>
+</html>

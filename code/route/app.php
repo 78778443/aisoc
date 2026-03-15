@@ -1,17 +1,22 @@
 <?php
-// +----------------------------------------------------------------------
-// | ThinkPHP [ WE CAN DO IT JUST THINK ]
-// +----------------------------------------------------------------------
-// | Copyright (c) 2006~2018 http://thinkphp.cn All rights reserved.
-// +----------------------------------------------------------------------
-// | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
-// +----------------------------------------------------------------------
-// | Author: liu21st <liu21st@gmail.com>
-// +----------------------------------------------------------------------
+// AISOC API 路由配置
+
 use think\facade\Route;
 
-Route::get('think', function () {
-    return 'hello,ThinkPHP8!';
-});
+// 首页（Web页面）
+Route::get('/', 'index/index');
 
-Route::get('hello/:name', 'index/hello');
+// 提交自然语言分析查询
+Route::post('analyze', 'index/analyze');
+
+// 事件列表（Web页面）
+Route::get('events', 'index/events');
+
+// 事件详情（Web页面）
+Route::get('event/:id', 'index/detail');
+
+// API接口（返回JSON）
+Route::get('api/', 'api/index');
+Route::post('api/analyze', 'api/analyze');
+Route::get('api/events', 'api/events');
+Route::get('api/event/:id', 'api/detail');

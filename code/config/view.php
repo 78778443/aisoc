@@ -22,4 +22,10 @@ return [
     'taglib_begin'  => '{',
     // 标签库标签结束标记
     'taglib_end'    => '}',
+    // 开启布局
+    'layout_on'     => true,
+    // 布局模板名称
+    'layout_name'   => 'layout',
+    // 布局模板内容替换标识
+    'layout_item'   => '{__CONTENT__}',
 ];

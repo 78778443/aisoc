@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="WEB_MODULE" version="4">
+  <component name="NewModuleRootManager">
+    <content url="file://$MODULE_DIR$">
+      <sourceFolder url="file://$MODULE_DIR$/code/app" isTestSource="false" packagePrefix="app\" />
+      <sourceFolder url="file://$MODULE_DIR$/code/extend" isTestSource="false" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/composer" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/league/flysystem" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/league/flysystem-local" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/league/mime-type-detection" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/psr/container" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/psr/http-message" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/psr/log" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/psr/simple-cache" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/smi2/phpclickhouse" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/symfony/deprecation-contracts" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/symfony/polyfill-mbstring" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/symfony/var-dumper" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/topthink/framework" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/topthink/think-container" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/topthink/think-dumper" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/topthink/think-filesystem" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/topthink/think-helper" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/topthink/think-orm" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/topthink/think-template" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/topthink/think-trace" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/topthink/think-validate" />
+      <excludeFolder url="file://$MODULE_DIR$/code/vendor/topthink/think-view" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+</module>

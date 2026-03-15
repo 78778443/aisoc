@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+> 📌 **重要记忆**：完整的项目需求背景、设计思路和开发历史请查看 `docs/project_session_history.md` 文件，包含从项目启动到当前阶段的所有会话内容。
+
 ## 项目概述
 本仓库是AISOC（智能安全运营中心）开发视频教程项目，面向安全工程师教学如何开发一套完整的智能安全分析系统。
 
@@ -32,12 +34,47 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
    - 运营事件列表页：所有分析完成的安全事件列表
    - 事件详情页：展示完整分析链路，包含每个处理节点的输入输出数据，便于回溯和调试
 
-## 目录结构规划
+## 技术栈
+- 后端：ThinkPHP 8
+- 数据库：MySQL 8.0 + ClickHouse
+- LLM：字节跳动火山引擎豆包API
+
+## 目录结构
 ```
-├── backend/          # 后端API服务
-├── frontend/         # Web控制台前端
-├── ai-module/        # 意图识别、数据分析AI模块
+├── code/             # ThinkPHP后端代码
+│   ├── app/
+│   │   ├── controller/  # 控制器
+│   │   ├── model/       # 模型
+│   │   └── service/     # 业务服务层
+│   ├── config/          # 配置文件
+│   └── public/          # 入口目录
 ├── sql/              # 数据库表结构定义
+│   ├── mysql_schema.sql
+│   └── clickhouse_schema.sql
+├── frontend/         # Web控制台前端
 ├── docs/             # 教程文档和课件
 └── demo-data/        # 模拟数据源和测试数据
 ```
+
+## 常用命令
+```bash
+# 安装依赖
+cd code && composer install
+
+# 启动开发服务器
+cd code && php think run
+
+# 导入MySQL表结构
+mysql -h 127.0.0.1 -u root -p luzhi-aisoc < sql/mysql_schema.sql
+
+# 导入ClickHouse表结构
+clickhouse-client -h 10.126.126.4 -d luzhi-aisoc < sql/clickhouse_schema.sql
+```
+
+## API接口
+- `GET /` - 首页统计数据
+- `POST /analyze` - 提交自然语言查询进行分析
+  - 参数：query [string] 用户查询内容
+- `GET /events` - 获取事件列表
+  - 参数：page, limit, level (可选，过滤事件等级)
+- `GET /event/:id` - 获取事件详情，包含所有处理节点日志

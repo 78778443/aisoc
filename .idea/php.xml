@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="MessDetectorOptionsConfiguration">
+    <option name="transferred" value="true" />
+  </component>
+  <component name="PHPCSFixerOptionsConfiguration">
+    <option name="transferred" value="true" />
+  </component>
+  <component name="PHPCodeSnifferOptionsConfiguration">
+    <option name="highlightLevel" value="WARNING" />
+    <option name="transferred" value="true" />
+  </component>
+  <component name="PhpIncludePathManager">
+    <include_path>
+      <path value="$PROJECT_DIR$/code/vendor/psr/simple-cache" />
+      <path value="$PROJECT_DIR$/code/vendor/psr/http-message" />
+      <path value="$PROJECT_DIR$/code/vendor/psr/log" />
+      <path value="$PROJECT_DIR$/code/vendor/psr/container" />
+      <path value="$PROJECT_DIR$/code/vendor/league/mime-type-detection" />
+      <path value="$PROJECT_DIR$/code/vendor/league/flysystem-local" />
+      <path value="$PROJECT_DIR$/code/vendor/league/flysystem" />
+      <path value="$PROJECT_DIR$/code/vendor/smi2/phpclickhouse" />
+      <path value="$PROJECT_DIR$/code/vendor/topthink/think-helper" />
+      <path value="$PROJECT_DIR$/code/vendor/symfony/polyfill-mbstring" />
+      <path value="$PROJECT_DIR$/code/vendor/topthink/think-view" />
+      <path value="$PROJECT_DIR$/code/vendor/symfony/deprecation-contracts" />
+      <path value="$PROJECT_DIR$/code/vendor/composer" />
+      <path value="$PROJECT_DIR$/code/vendor/topthink/think-container" />
+      <path value="$PROJECT_DIR$/code/vendor/symfony/var-dumper" />
+      <path value="$PROJECT_DIR$/code/vendor/topthink/framework" />
+      <path value="$PROJECT_DIR$/code/vendor/topthink/think-filesystem" />
+      <path value="$PROJECT_DIR$/code/vendor/topthink/think-template" />
+      <path value="$PROJECT_DIR$/code/vendor/topthink/think-trace" />
+      <path value="$PROJECT_DIR$/code/vendor/topthink/think-dumper" />
+      <path value="$PROJECT_DIR$/code/vendor/topthink/think-validate" />
+      <path value="$PROJECT_DIR$/code/vendor/topthink/think-orm" />
+    </include_path>
+  </component>
+  <component name="PhpProjectSharedConfiguration" php_language_level="8.0" />
+  <component name="PhpStanOptionsConfiguration">
+    <option name="transferred" value="true" />
+  </component>
+  <component name="PsalmOptionsConfiguration">
+    <option name="transferred" value="true" />
+  </component>
+</project>
