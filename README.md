@@ -65,7 +65,7 @@
 
 ```bash
 # 克隆项目
-git clone https://github.com/your-username/aisoc.git
+git clone https://github.com/78778443/aisoc.git
 cd aisoc
 
 # 执行安装脚本
