@@ -3,6 +3,7 @@ namespace app\controller;
 
 use app\BaseController;
 use app\service\AisocAnalysisService;
+use app\service\StreamAnalysisService;
 use app\model\OperationEvent;
 use think\Request;
 use think\facade\View;
@@ -42,7 +43,7 @@ class Index extends BaseController
     }
 
     /**
-     * 提交分析
+     * 提交分析（普通模式）
      */
     public function analyze(Request $request, AisocAnalysisService $service)
     {
@@ -61,17 +62,42 @@ class Index extends BaseController
     }
 
     /**
+     * 流式分析接口（SSE）
+     */
+    public function streamAnalyze(Request $request, StreamAnalysisService $service)
+    {
+        $query = $request->get('query', '', 'trim');
+
+        if (empty($query)) {
+            return json(['code' => 400, 'msg' => '查询内容不能为空']);
+        }
+
+        // 执行流式分析
+        $service->analyzeWithStream($query);
+    }
+
+    /**
      * 事件列表
      */
     public function events(Request $request)
     {
         $page = $request->get('page', 1);
         $level = $request->get('level', '');
+        $status = $request->get('status', '');
+        $q = $request->get('q', '', 'trim');
 
         $query = OperationEvent::order('created_at', 'desc');
 
         if ($level) {
             $query->where('event_level', $level);
+        }
+
+        if ($status) {
+            $query->where('status', $status);
+        }
+
+        if ($q) {
+            $query->where('event_title', 'like', "%{$q}%");
         }
 
         $list = $query->paginate([
@@ -120,6 +146,9 @@ class Index extends BaseController
                 'input_data' => $inputData,
                 'output_data' => $outputData,
                 'elapsed_ms' => $log->elapsed_ms,
+                'elapsed_time' => $log->elapsed_ms >= 1000
+                    ? round($log->elapsed_ms / 1000, 1) . '秒'
+                    : $log->elapsed_ms . 'ms',
                 'status' => $log->status,
             ];
         }

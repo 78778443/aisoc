@@ -34,9 +34,12 @@ return [
             // 端口
             'hostport'        => env('DB_PORT', '3306'),
             // 数据库连接参数
-            'params'          => [],
+            'params'          => [
+                \PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci',
+                \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
+            ],
             // 数据库编码
-            'charset'         => env('DB_CHARSET', 'utf8mb4'),
+            'charset'         => 'utf8mb4',
             // 数据库表前缀
             'prefix'          => env('DB_PREFIX', ''),
 

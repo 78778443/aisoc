@@ -9,6 +9,9 @@ Route::get('/', 'index/index');
 // 提交自然语言分析查询
 Route::post('analyze', 'index/analyze');
 
+// 流式分析接口
+Route::get('stream-analyze', 'index/streamAnalyze');
+
 // 事件列表（Web页面）
 Route::get('events', 'index/events');
 

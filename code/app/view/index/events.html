@@ -1,70 +1,162 @@
 {block name="content"}
-<!-- 返回首页 -->
-<a href="/" class="inline-flex items-center text-blue-600 hover:underline mb-4">
-    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-    </svg>
-    返回首页
-</a>
-
-<div class="bg-white rounded-lg shadow">
-    <!-- 头部 -->
-    <div class="p-4 border-b flex justify-between items-center">
-        <h2 class="text-lg font-semibold text-gray-800">运营事件列表</h2>
-        <form method="get" class="flex items-center gap-2">
-            <select name="level" onchange="this.form.submit()" class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="">全部等级</option>
-                <option value="critical" {$level == 'critical' ? 'selected' : ''}>严重</option>
-                <option value="high" {$level == 'high' ? 'selected' : ''}>高危</option>
-                <option value="medium" {$level == 'medium' ? 'selected' : ''}>中危</option>
-                <option value="low" {$level == 'low' ? 'selected' : ''}>低危</option>
-            </select>
-        </form>
+<!-- 页面头部 -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+    <div>
+        <h1 class="text-2xl font-bold text-slate-800">运营事件列表</h1>
+        <p class="text-slate-500 mt-1">所有经过AI分析的安全事件记录</p>
     </div>
+    <a href="/" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl shadow-lg transition-all">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        新建分析
+    </a>
+</div>
 
-    <!-- 表格 -->
+<!-- 过滤和搜索 -->
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 mb-6">
+    <form method="get" class="flex flex-col sm:flex-row gap-4">
+        <div class="flex-1 relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+            <input
+                type="text"
+                name="q"
+                value="{$Request.get.q|default=''}"
+                placeholder="搜索事件标题..."
+                class="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white transition-all"
+            />
+        </div>
+        <div class="flex gap-3">
+            <select name="level" onchange="this.form.submit()" class="px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white transition-all min-w-[120px]">
+                <option value="">全部等级</option>
+                <option value="critical" {$Request.get.level == 'critical' ? 'selected' : ''}>严重</option>
+                <option value="high" {$Request.get.level == 'high' ? 'selected' : ''}>高危</option>
+                <option value="medium" {$Request.get.level == 'medium' ? 'selected' : ''}>中危</option>
+                <option value="low" {$Request.get.level == 'low' ? 'selected' : ''}>低危</option>
+            </select>
+            <select name="status" onchange="this.form.submit()" class="px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white transition-all min-w-[120px]">
+                <option value="">全部状态</option>
+                <option value="success" {$Request.get.status == 'success' ? 'selected' : ''}>完成</option>
+                <option value="processing" {$Request.get.status == 'processing' ? 'selected' : ''}>处理中</option>
+                <option value="failed" {$Request.get.status == 'failed' ? 'selected' : ''}>失败</option>
+            </select>
+            <button type="submit" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl shadow-lg transition-all">
+                搜索
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- 事件表格 -->
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
     <div class="overflow-x-auto">
         <table class="w-full">
-            <thead class="bg-gray-50 text-gray-600 text-sm">
+            <thead class="bg-slate-50 border-b border-slate-100">
                 <tr>
-                    <th class="px-4 py-3 text-left">ID</th>
-                    <th class="px-4 py-3 text-left">事件标题</th>
-                    <th class="px-4 py-3 text-center">等级</th>
-                    <th class="px-4 py-3 text-center">状态</th>
-                    <th class="px-4 py-3 text-left">创建时间</th>
-                    <th class="px-4 py-3 text-center">操作</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">ID</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">事件标题</th>
+                    <th class="px-6 py-4 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">等级</th>
+                    <th class="px-6 py-4 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">状态</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">创建时间</th>
+                    <th class="px-6 py-4 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">操作</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="divide-y divide-slate-100">
                 {if count($list) == 0}
                 <tr>
-                    <td colspan="6" class="text-center py-8 text-gray-500">暂无数据</td>
+                    <td colspan="6" class="text-center py-16">
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center mb-4">
+                                <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                </svg>
+                            </div>
+                            <p class="text-slate-500 font-medium">暂无事件数据</p>
+                            <p class="text-slate-400 text-sm mt-1">开始一次智能分析来创建事件</p>
+                        </div>
+                    </td>
                 </tr>
                 {/if}
                 {foreach $list as $event}
-                <tr class="border-b hover:bg-gray-50 transition-colors">
-                    <td class="px-4 py-3 text-gray-600">{$event.id}</td>
-                    <td class="px-4 py-3">{$event.event_title}</td>
-                    <td class="px-4 py-3 text-center">
+                <tr class="hover:bg-slate-50 transition-colors group">
+                    <td class="px-6 py-4">
+                        <span class="text-sm font-mono text-slate-400">#{$event.id}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center mr-3 {switch $event.event_level}
+                                {case critical}bg-red-100{/case}
+                                {case high}bg-orange-100{/case}
+                                {case medium}bg-yellow-100{/case}
+                                {case low}bg-blue-100{/case}
+                                {default /}bg-slate-100{/switch}">
+                                <svg class="w-5 h-5 {switch $event.event_level}
+                                    {case critical}text-red-500{/case}
+                                    {case high}text-orange-500{/case}
+                                    {case medium}text-yellow-500{/case}
+                                    {case low}text-blue-500{/case}
+                                    {default /}text-slate-500{/switch}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium text-slate-800 group-hover:text-blue-600 transition-colors">{$event.event_title}</p>
+                                <p class="text-sm text-slate-400 truncate max-w-xs">{$event.user_query|substr=0,50}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-center">
                         {switch $event.event_level}
-                        {case critical}<span class="px-2 py-1 rounded text-sm bg-red-100 text-red-800">严重</span>{/case}
-                        {case high}<span class="px-2 py-1 rounded text-sm bg-orange-100 text-orange-800">高危</span>{/case}
-                        {case medium}<span class="px-2 py-1 rounded text-sm bg-yellow-100 text-yellow-800">中危</span>{/case}
-                        {case low}<span class="px-2 py-1 rounded text-sm bg-blue-100 text-blue-800">低危</span>{/case}
-                        {default /}<span class="px-2 py-1 rounded text-sm bg-gray-100 text-gray-800">{$event.event_level}</span>
+                        {case critical}<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">严重</span>{/case}
+                        {case high}<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-700">高危</span>{/case}
+                        {case medium}<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">中危</span>{/case}
+                        {case low}<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">低危</span>{/case}
+                        {default /}<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">{$event.event_level}</span>
                         {/switch}
                     </td>
-                    <td class="px-4 py-3 text-center">
+                    <td class="px-6 py-4 text-center">
                         {switch $event.status}
-                        {case success}<span class="text-green-600">完成</span>{/case}
-                        {case processing}<span class="text-yellow-600">处理中</span>{/case}
-                        {case failed}<span class="text-red-600">失败</span>{/case}
-                        {case pending}<span class="text-gray-600">待处理</span>{/case}
+                        {case success}
+                        <span class="inline-flex items-center text-emerald-600">
+                            <span class="w-2 h-2 bg-emerald-500 rounded-full mr-2"></span>
+                            完成
+                        </span>
+                        {/case}
+                        {case processing}
+                        <span class="inline-flex items-center text-amber-600">
+                            <span class="w-2 h-2 bg-amber-500 rounded-full mr-2 animate-pulse"></span>
+                            处理中
+                        </span>
+                        {/case}
+                        {case failed}
+                        <span class="inline-flex items-center text-red-600">
+                            <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                            失败
+                        </span>
+                        {/case}
+                        {case pending}
+                        <span class="inline-flex items-center text-slate-600">
+                            <span class="w-2 h-2 bg-slate-400 rounded-full mr-2"></span>
+                            待处理
+                        </span>
+                        {/case}
                         {/switch}
                     </td>
-                    <td class="px-4 py-3 text-gray-600">{$event.created_at}</td>
-                    <td class="px-4 py-3 text-center">
-                        <a href="/event/{$event.id}" class="text-blue-600 hover:text-blue-800 hover:underline">详情</a>
+                    <td class="px-6 py-4">
+                        <span class="text-sm text-slate-600">{$event.created_at}</span>
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                        <a href="/event/{$event.id}" class="inline-flex items-center px-4 py-2 bg-slate-100 hover:bg-blue-600 text-slate-600 hover:text-white rounded-lg text-sm font-medium transition-all">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                            详情
+                        </a>
                     </td>
                 </tr>
                 {/foreach}
@@ -73,11 +165,15 @@
     </div>
 
     <!-- 分页 -->
-    <div class="p-4 border-t flex justify-between items-center">
-        <span class="text-gray-500 text-sm">共 {$list->total()} 条</span>
-        <div class="flex gap-2">
+    {if count($list) > 0}
+    <div class="px-6 py-4 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-50">
+        <span class="text-sm text-slate-500">
+            共 <span class="font-semibold text-slate-700">{$list->total()}</span> 条记录
+        </span>
+        <div class="flex items-center space-x-1">
             {$list->render()|raw}
         </div>
     </div>
+    {/if}
 </div>
 {/block}

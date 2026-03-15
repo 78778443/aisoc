@@ -11,64 +11,303 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#2563eb',
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
                     }
                 }
             }
         }
     </script>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
         .json-block {
-            background: #f5f7fa;
+            background: #f8fafc;
             padding: 12px;
-            border-radius: 4px;
+            border-radius: 8px;
             font-size: 12px;
             overflow-x: auto;
-            font-family: Monaco, Menlo, monospace;
+            font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
             white-space: pre-wrap;
             word-break: break-all;
+            border: 1px solid #e2e8f0;
         }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* 导航栏 */
+        .nav-bg {
+            background: #1e40af;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        .nav-link svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* 卡片悬浮效果 */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        .animate-delay-100 { animation-delay: 0.1s; }
+        .animate-delay-200 { animation-delay: 0.2s; }
+        .animate-delay-300 { animation-delay: 0.3s; }
+        .animate-delay-400 { animation-delay: 0.4s; }
     </style>
 </head>
-<body class="bg-gray-100 min-h-screen">
+<body class="bg-slate-50 min-h-screen">
     <!-- 导航栏 -->
-    <nav class="bg-blue-600 text-white shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="/" class="text-xl font-bold hover:text-blue-200 transition-colors">
-                AISOC 智能安全运营中心
-            </a>
-            <div class="space-x-6">
-                <a href="/" class="hover:text-blue-200 transition-colors">首页</a>
-                <a href="/events" class="hover:text-blue-200 transition-colors">事件列表</a>
+    <nav class="nav-bg text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <a href="/" class="text-xl font-bold tracking-tight hover:text-blue-200 transition-colors">
+                        AISOC
+                    </a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="/" class="nav-link" data-path="/">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                        <span>首页</span>
+                    </a>
+                    <a href="/events" class="nav-link" data-path="/events">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                        <span>事件列表</span>
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
+    <script>
+    // 高亮当前导航
+    document.addEventListener('DOMContentLoaded', function() {
+        var path = window.location.pathname;
+        document.querySelectorAll('.nav-link').forEach(function(link) {
+            var linkPath = link.getAttribute('data-path');
+            if (path === linkPath || (linkPath === '/events' && path.indexOf('/events') === 0)) {
+                link.classList.add('active');
+            }
+        });
+    });
+    </script>
 
     <!-- 消息提示 -->
     {if session('error')}
-    <div class="max-w-7xl mx-auto px-4 mt-4">
-        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        <div class="bg-red-50 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded-r-lg flex items-center shadow-sm">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
             {session('error')}
         </div>
     </div>
     {/if}
 
     {if session('success')}
-    <div class="max-w-7xl mx-auto px-4 mt-4">
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        <div class="bg-green-50 border-l-4 border-green-500 text-green-700 px-4 py-3 rounded-r-lg flex items-center shadow-sm">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
             {session('success')}
         </div>
     </div>
     {/if}
 
     <!-- 主内容区 -->
-    <main class="max-w-7xl mx-auto px-4 py-6">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {__CONTENT__}
     </main>
 
     <!-- 页脚 -->
-    <footer class="text-center text-gray-500 py-4 text-sm mt-8">
-        AISOC 智能安全运营中心 © 2026
+    <footer class="border-t border-slate-200 bg-white mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
+                <div class="flex flex-col md:flex-row md:items-center gap-1 md:gap-4">
+                    <span class="font-medium text-slate-600">AISOC 智能安全运营中心</span>
+                    <span class="hidden md:inline text-slate-300">|</span>
+                    <span>© 2026</span>
+                </div>
+                <div class="mt-3 md:mt-0 flex flex-col md:flex-row md:items-center gap-1 md:gap-4 text-slate-400">
+                    <span>Powered by AI & Security Intelligence</span>
+                    <span class="hidden md:inline text-slate-300">|</span>
+                    <span>作者：<span class="text-slate-500">汤青松</span> 《PHP Web安全开发实战》</span>
+                </div>
+            </div>
+        </div>
     </footer>
+
+    <!-- 关于弹窗 -->
+    <div id="aboutModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md animate-fadeInUp">
+            <div class="p-6 border-b border-slate-100">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800">关于 AISOC</h3>
+                            <p class="text-sm text-slate-500">智能安全运营中心</p>
+                        </div>
+                    </div>
+                    <button onclick="closeAboutModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <p class="text-slate-600 leading-relaxed mb-4">
+                    AISOC 是一套智能安全运营中心系统，结合 AI 技术实现自然语言查询、智能分析、自动化响应等能力，帮助企业提升安全运营效率。
+                </p>
+                <div class="bg-slate-50 rounded-xl p-4 mb-4">
+                    <h4 class="font-semibold text-slate-700 mb-3">作者介绍</h4>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center text-slate-600">
+                            <svg class="w-4 h-4 mr-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                            </svg>
+                            <span class="font-medium text-slate-700">汤青松</span>
+                        </div>
+                        <div class="flex items-center text-slate-600">
+                            <svg class="w-4 h-4 mr-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                            <span>《PHP Web安全开发实战》作者</span>
+                        </div>
+                        <div class="flex items-center text-slate-600">
+                            <svg class="w-4 h-4 mr-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                            <span>擅长 AI 安全运营</span>
+                        </div>
+                        <div class="flex items-center text-slate-600">
+                            <svg class="w-4 h-4 mr-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                            </svg>
+                            <span>微信：songboy8888</span>
+                        </div>
+                        <div class="flex items-center text-slate-600">
+                            <svg class="w-4 h-4 mr-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span>78778443@qq.com</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 text-center">
+                    感谢使用 AISOC，欢迎交流探讨安全技术与 AI 应用
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // 点击Logo显示关于弹窗
+    document.addEventListener('DOMContentLoaded', function() {
+        var logo = document.querySelector('nav .text-xl.font-bold');
+        if (logo) {
+            logo.style.cursor = 'pointer';
+            logo.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('aboutModal').classList.remove('hidden');
+            });
+        }
+    });
+
+    function closeAboutModal() {
+        document.getElementById('aboutModal').classList.add('hidden');
+    }
+
+    // 点击遮罩关闭
+    document.getElementById('aboutModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeAboutModal();
+        }
+    });
+    </script>
 </body>
 </html>

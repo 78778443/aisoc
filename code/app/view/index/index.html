@@ -1,71 +1,486 @@
 {block name="content"}
 <!-- 统计卡片 -->
-<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-    <div class="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
-        <div class="text-3xl font-bold text-blue-600">{$stats.total_events}</div>
-        <div class="text-gray-500 mt-1">总事件数</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 card-hover animate-fadeInUp opacity-0">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-medium text-slate-500">总事件数</p>
+                <p class="text-3xl font-bold text-slate-800 mt-1">{$stats.total_events}</p>
+            </div>
+            <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center">
+                <svg class="w-7 h-7 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+            </div>
+        </div>
     </div>
-    <div class="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
-        <div class="text-3xl font-bold text-red-600">{$stats.critical_events}</div>
-        <div class="text-gray-500 mt-1">严重事件</div>
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 card-hover animate-fadeInUp opacity-0 animate-delay-100">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-medium text-slate-500">严重事件</p>
+                <p class="text-3xl font-bold text-red-600 mt-1">{$stats.critical_events}</p>
+            </div>
+            <div class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center">
+                <svg class="w-7 h-7 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+        </div>
     </div>
-    <div class="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
-        <div class="text-3xl font-bold text-orange-600">{$stats.high_events}</div>
-        <div class="text-gray-500 mt-1">高危事件</div>
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 card-hover animate-fadeInUp opacity-0 animate-delay-200">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-medium text-slate-500">高危事件</p>
+                <p class="text-3xl font-bold text-orange-600 mt-1">{$stats.high_events}</p>
+            </div>
+            <div class="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center">
+                <svg class="w-7 h-7 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+        </div>
     </div>
-    <div class="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
-        <div class="text-3xl font-bold text-green-600">{$stats.success_events}</div>
-        <div class="text-gray-500 mt-1">已处理</div>
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 card-hover animate-fadeInUp opacity-0 animate-delay-300">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-medium text-slate-500">已处理</p>
+                <p class="text-3xl font-bold text-emerald-600 mt-1">{$stats.success_events}</p>
+            </div>
+            <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center">
+                <svg class="w-7 h-7 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+        </div>
     </div>
 </div>
 
 <!-- 智能查询 -->
-<div class="bg-white p-6 rounded-lg shadow mb-6">
-    <h2 class="text-lg font-semibold text-gray-800 mb-4">智能安全分析</h2>
-    <form action="/analyze" method="post">
-        <div class="flex gap-4">
-            <input
-                type="text"
-                name="query"
-                value="{$Request.get.q|default=''}"
-                placeholder="输入自然语言查询，如：查询最近被暴力破解的服务器"
-                class="flex-1 border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                required
-            />
-            <button
-                type="submit"
-                class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors whitespace-nowrap"
-            >
-                分析
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 mb-8 overflow-hidden animate-fadeInUp opacity-0 animate-delay-400">
+    <div class="p-6 sm:p-8 bg-blue-50 border-b border-slate-100">
+        <div class="flex items-center space-x-3 mb-2">
+            <div class="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center shadow-lg">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <h2 class="text-xl font-bold text-slate-800">智能安全分析</h2>
+        </div>
+        <p class="text-slate-600 ml-13">使用自然语言描述您的安全查询需求，AI将自动分析相关数据</p>
+    </div>
+    <div class="p-6 sm:p-8">
+        <form id="analyzeForm" onsubmit="return startStreamAnalysis(event)">
+            <div class="flex flex-col sm:flex-row gap-4">
+                <div class="relative flex-1">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <input
+                        type="text"
+                        name="query"
+                        id="queryInput"
+                        value="{$Request.get.q|default=''}"
+                        placeholder="输入自然语言查询，如：查询192.168.1.10的安全风险"
+                        class="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white transition-all"
+                        required
+                    />
+                </div>
+                <button
+                    type="submit"
+                    id="submitBtn"
+                    class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2 whitespace-nowrap"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <span>开始分析</span>
+                </button>
+            </div>
+        </form>
+
+        <!-- 快捷查询 -->
+        <div class="mt-6 flex flex-wrap gap-2 items-center">
+            <span class="text-sm text-slate-500 mr-2">
+                <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+                快捷查询
+            </span>
+            <button onclick="quickQuery('查询最近一周的高危告警')" class="text-sm px-4 py-2 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 rounded-full transition-all">
+                高危告警
+            </button>
+            <button onclick="quickQuery('查看有哪些资产存在漏洞')" class="text-sm px-4 py-2 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 rounded-full transition-all">
+                资产漏洞
+            </button>
+            <button onclick="quickQuery('分析WAF攻击事件')" class="text-sm px-4 py-2 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 rounded-full transition-all">
+                WAF攻击
+            </button>
+            <button onclick="quickQuery('检查基线合规情况')" class="text-sm px-4 py-2 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 rounded-full transition-all">
+                基线合规
             </button>
         </div>
-    </form>
-
-    <!-- 快捷查询 -->
-    <div class="mt-4 flex flex-wrap gap-2">
-        <span class="text-gray-500 text-sm">快捷查询：</span>
-        <a href="/?q=查询最近被暴力破解的服务器" class="text-sm px-3 py-1 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">查询暴力破解</a>
-        <a href="/?q=查看高危漏洞列表" class="text-sm px-3 py-1 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">查看高危漏洞</a>
-        <a href="/?q=分析异常外联IP" class="text-sm px-3 py-1 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">分析异常外联</a>
-        <a href="/?q=检查基线合规情况" class="text-sm px-3 py-1 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">检查基线合规</a>
     </div>
 </div>
 
 <!-- 趋势图表 -->
-<div class="bg-white p-6 rounded-lg shadow">
-    <h2 class="text-lg font-semibold text-gray-800 mb-4">近7天事件趋势</h2>
-    <div class="h-48 flex items-end justify-between gap-2">
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 sm:p-8">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-lg font-bold text-slate-800">近7天事件趋势</h2>
+        <div class="flex items-center space-x-2 text-sm text-slate-500">
+            <span class="w-3 h-3 bg-blue-500 rounded-full"></span>
+            <span>事件数量</span>
+        </div>
+    </div>
+    <div class="h-48 flex items-end justify-between gap-3">
         {foreach $trend as $date => $count}
-        <div class="flex-1 flex flex-col items-center">
-            <div
-                class="w-full bg-blue-500 rounded-t transition-all hover:bg-blue-600"
-                style="height: {$count > 0 ? max($count / max($trend) * 150, 20) : 20}px"
-            >
-                <div class="text-center text-xs text-white mt-1">{$count}</div>
+        <div class="flex-1 flex flex-col items-center group">
+            <div class="relative w-full flex justify-center">
+                <div
+                    class="w-full max-w-[40px] bg-blue-500 rounded-t-lg transition-all group-hover:bg-blue-600 shadow-sm"
+                    style="height: {$count > 0 ? max($count / max($trend) * 140, 20) : 20}px"
+                >
+                    <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                        {$count} 件
+                    </div>
+                </div>
             </div>
-            <div class="text-xs text-gray-500 mt-2">{$date|substr=5,5}</div>
+            <div class="text-xs text-slate-500 mt-3 font-medium">{$date|substr=5,5}</div>
         </div>
         {/foreach}
     </div>
 </div>
+
+<!-- 流式分析对话框 -->
+<div id="streamModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col animate-fadeInUp">
+        <!-- 对话框头部 -->
+        <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-blue-50 rounded-t-2xl">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center shadow-lg">
+                    <svg class="w-5 h-5 text-white animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">智能分析进度</h3>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- 用户查询 -->
+        <div class="p-4 bg-slate-50 border-b border-slate-100">
+            <div class="text-xs text-slate-400 mb-1 uppercase tracking-wider">查询内容</div>
+            <div id="modalQuery" class="text-slate-700 font-medium"></div>
+        </div>
+
+        <!-- 节点进度区域 -->
+        <div class="p-5 flex-1 overflow-y-auto">
+            <div id="nodesContainer" class="space-y-3">
+                <!-- 节点会动态添加到这里 -->
+            </div>
+        </div>
+
+        <!-- 分析结果区域 -->
+        <div id="resultContainer" class="hidden p-5 border-t border-slate-100 bg-emerald-50 rounded-b-2xl">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center shadow-lg">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <span id="resultLevel" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+                    <h4 id="resultTitle" class="font-bold text-slate-800 mt-1"></h4>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <a id="resultLink" href="#" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-center font-medium py-3 rounded-xl shadow-lg transition-all">
+                    查看详情
+                </a>
+                <button onclick="closeModal()" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium rounded-xl transition-colors">
+                    关闭
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.node-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+    transition: all 0.3s ease;
+    background: #fff;
+}
+.node-card.pending {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+.node-card.processing {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    animation: pulse 1.5s infinite;
+}
+.node-card.success {
+    background: #f0fdf4;
+    border-color: #22c55e;
+}
+.node-card.error {
+    background: #fef2f2;
+    border-color: #ef4444;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+    50% { opacity: 0.9; box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.15); }
+}
+.node-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+.node-icon.pending { background: #e2e8f0; color: #64748b; }
+.node-icon.processing { background: #3b82f6; color: white; }
+.node-icon.success { background: #22c55e; color: white; }
+.node-icon.error { background: #ef4444; color: white; }
+.spinner {
+    border: 2px solid #ffffff;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.node-detail {
+    margin-top: 10px;
+    padding-left: 40px;
+}
+.node-detail pre {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 11px;
+    overflow-x: auto;
+    font-family: 'Monaco', 'Menlo', monospace;
+    color: #475569;
+}
+</style>
+
+<script>
+// 节点定义
+const nodeDefinitions = {
+    'intent_recognition': { name: '意图识别', icon: '🎯' },
+    'sql_generation': { name: 'SQL生成', icon: '📝' },
+    'data_fetch': { name: '数据获取', icon: '📊' },
+    'data_aggregate': { name: '数据聚合', icon: '🔄' },
+    'llm_analysis': { name: 'LLM分析', icon: '🤖' }
+};
+
+let eventSource = null;
+
+function quickQuery(query) {
+    document.getElementById('queryInput').value = query;
+    startStreamAnalysis(new Event('submit'));
+}
+
+function startStreamAnalysis(e) {
+    e.preventDefault();
+    const query = document.getElementById('queryInput').value.trim();
+    if (!query) {
+        alert('请输入查询内容');
+        return false;
+    }
+
+    // 显示对话框
+    openModal(query);
+
+    // 初始化所有节点为pending状态
+    const container = document.getElementById('nodesContainer');
+    container.innerHTML = '';
+    for (const [key, node] of Object.entries(nodeDefinitions)) {
+        addNode(key, node.name, node.icon, 'pending', '等待处理...');
+    }
+
+    // 建立SSE连接
+    const url = '/stream-analyze?query=' + encodeURIComponent(query);
+    eventSource = new EventSource(url);
+
+    eventSource.addEventListener('start', function(e) {
+        const data = JSON.parse(e.data);
+        console.log('开始分析:', data.message);
+    });
+
+    eventSource.addEventListener('node_start', function(e) {
+        const data = JSON.parse(e.data);
+        updateNode(data.node, 'processing', data.message);
+    });
+
+    eventSource.addEventListener('node_complete', function(e) {
+        const data = JSON.parse(e.data);
+        const detail = data.message || '';
+        const time = data.elapsed_ms ? `(${formatTime(data.elapsed_ms)})` : '';
+        updateNode(data.node, 'success', detail + ' ' + time, data.output);
+    });
+
+    eventSource.addEventListener('complete', function(e) {
+        const data = JSON.parse(e.data);
+        showResult(data);
+        eventSource.close();
+        document.getElementById('submitBtn').disabled = false;
+        document.getElementById('submitBtn').innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg><span>开始分析</span>';
+    });
+
+    eventSource.addEventListener('error', function(e) {
+        const data = JSON.parse(e.data);
+        showError(data.message);
+        eventSource.close();
+        document.getElementById('submitBtn').disabled = false;
+        document.getElementById('submitBtn').innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg><span>开始分析</span>';
+    });
+
+    eventSource.onerror = function(e) {
+        if (eventSource.readyState === EventSource.CLOSED) {
+            return;
+        }
+        showError('连接中断，请重试');
+        eventSource.close();
+        document.getElementById('submitBtn').disabled = false;
+        document.getElementById('submitBtn').innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg><span>开始分析</span>';
+    };
+
+    // 禁用提交按钮
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('submitBtn').innerHTML = '<svg class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg><span>分析中...</span>';
+
+    return false;
+}
+
+function openModal(query) {
+    document.getElementById('modalQuery').textContent = query;
+    document.getElementById('streamModal').classList.remove('hidden');
+    document.getElementById('resultContainer').classList.add('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    if (eventSource) {
+        eventSource.close();
+        eventSource = null;
+    }
+    document.getElementById('streamModal').classList.add('hidden');
+    document.body.style.overflow = '';
+}
+
+function addNode(nodeKey, nodeName, icon, status, message) {
+    const container = document.getElementById('nodesContainer');
+    const html = `
+        <div id="node-${nodeKey}" class="node-card ${status}">
+            <div class="flex items-center gap-3">
+                <div class="node-icon ${status}">
+                    ${status === 'processing' ? '<div class="spinner"></div>' : icon}
+                </div>
+                <div class="flex-1">
+                    <div class="font-semibold text-slate-800">${nodeName}</div>
+                    <div class="text-sm text-slate-500 node-message">${message}</div>
+                </div>
+            </div>
+            <div class="node-detail hidden">
+                <pre></pre>
+            </div>
+        </div>
+    `;
+    container.insertAdjacentHTML('beforeend', html);
+}
+
+function updateNode(nodeKey, status, message, output) {
+    const nodeEl = document.getElementById(`node-${nodeKey}`);
+    if (!nodeEl) return;
+
+    nodeEl.className = `node-card ${status}`;
+    const iconEl = nodeEl.querySelector('.node-icon');
+    const node = nodeDefinitions[nodeKey] || { icon: '⚡' };
+
+    if (status === 'processing') {
+        iconEl.className = 'node-icon processing';
+        iconEl.innerHTML = '<div class="spinner"></div>';
+    } else {
+        iconEl.className = `node-icon ${status}`;
+        iconEl.textContent = node.icon;
+    }
+
+    nodeEl.querySelector('.node-message').textContent = message;
+
+    if (output) {
+        const detailEl = nodeEl.querySelector('.node-detail');
+        detailEl.classList.remove('hidden');
+        detailEl.querySelector('pre').textContent = JSON.stringify(output, null, 2);
+    }
+}
+
+function showResult(data) {
+    const container = document.getElementById('resultContainer');
+    container.classList.remove('hidden');
+
+    const levelEl = document.getElementById('resultLevel');
+    levelEl.textContent = {critical: '严重', high: '高危', medium: '中危', low: '低危'}[data.event_level] || data.event_level;
+
+    const levelColors = {
+        critical: 'bg-red-100 text-red-700',
+        high: 'bg-orange-100 text-orange-700',
+        medium: 'bg-yellow-100 text-yellow-700',
+        low: 'bg-blue-100 text-blue-700'
+    };
+    levelEl.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${levelColors[data.event_level] || 'bg-gray-100 text-gray-700'}`;
+
+    document.getElementById('resultTitle').textContent = data.event_title;
+    document.getElementById('resultLink').href = `/event/${data.event_id}`;
+}
+
+// 格式化时间：超过1秒显示秒，否则显示毫秒
+function formatTime(ms) {
+    if (ms >= 1000) {
+        return (ms / 1000).toFixed(1) + '秒';
+    }
+    return ms + 'ms';
+}
+
+function showError(message) {
+    const container = document.getElementById('nodesContainer');
+    const html = `
+        <div class="node-card error">
+            <div class="flex items-center gap-3">
+                <div class="node-icon error">✕</div>
+                <div class="flex-1">
+                    <div class="font-semibold text-red-700">分析失败</div>
+                    <div class="text-sm text-red-500">${message}</div>
+                </div>
+            </div>
+        </div>
+    `;
+    container.insertAdjacentHTML('beforeend', html);
+}
+
+// ESC键关闭对话框
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeModal();
+    }
+});
+</script>
 {/block}

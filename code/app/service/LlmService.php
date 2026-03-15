@@ -79,18 +79,36 @@ class LlmService
         $dataJson = json_encode($aggregatedData, JSON_UNESCAPED_UNICODE);
 
         $prompt = <<<EOF
-你是一个资深安全分析专家，请根据用户的查询和以下安全数据进行分析：
+你是一个资深安全分析专家。
 
-用户查询：{$userQuery}
+========================================
+【用户原始需求】
+{$userQuery}
+========================================
+
+请针对上述用户需求，结合以下安全数据进行分析：
 
 安全数据：
 {$dataJson}
 
+【分析要求】
+1. 首先明确用户的关注点，分析数据时要围绕用户的具体问题展开
+2. 如果用户询问特定IP、特定类型的风险，要重点分析相关内容
+3. 分析结论要直接回应用户的问题，不要泛泛而谈
+
+【返回格式】
 请返回JSON格式结果，包含：
-1. event_title：事件标题，简洁明了
+1. event_title：事件标题，简洁明了，要体现用户关注的核心问题
 2. event_level：事件等级，可选值：low/medium/high/critical
-3. analysis_result：详细的分析结果，说明发现的安全问题
-4. suggestion：具体的处置建议
+3. analysis_result：详细的分析结果，使用Markdown格式，包含标题、列表、粗体等
+4. suggestion：具体的处置建议，使用Markdown格式，使用有序列表展示步骤
+
+【注意事项】
+- 分析结果要紧扣用户原始需求
+- analysis_result 和 suggestion 必须使用标准Markdown格式
+- 使用换行分隔不同的要点，不要用分号连接
+- 有序列表使用 "1. " 格式，每项独占一行
+- 重要信息使用 **粗体** 标注
 
 只返回JSON，不要其他内容。
 EOF;
